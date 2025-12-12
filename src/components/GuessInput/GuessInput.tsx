@@ -1,26 +1,15 @@
 import React from "react";
 
-import { type Guess } from "../Game";
-
 export interface GuessInputProps {
-  guessList: Guess[];
-  setGuessList: React.Dispatch<React.SetStateAction<Guess[]>>;
+  handleTextInput: (textInput: string) => void;
 }
 
-export default function GuessInput({
-  guessList,
-  setGuessList,
-}: GuessInputProps) {
+export default function GuessInput({ handleTextInput }: GuessInputProps) {
   const [textInput, setTextInput] = React.useState<string>("");
 
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-
-    const newGuess = textInput.toUpperCase();
-
-    const newGuessList: Guess[] = [...guessList, newGuess];
-
-    setGuessList(newGuessList);
+    handleTextInput(textInput);
     setTextInput("");
   }
   return (
@@ -35,7 +24,7 @@ export default function GuessInput({
           title="Must be exactly 5 letters (A–Z)."
           value={textInput}
           onChange={(event) => {
-            setTextInput(event.target.value);
+            setTextInput(event.target.value.toUpperCase());
           }}
         ></input>
       </form>

@@ -2,14 +2,7 @@ import React from "react";
 import { sample } from "../../utils";
 import { WORDS } from "../../data";
 import GuessInput from "../GuessInput";
-import GuessMap from "../GuessMap";
-
-type Status = "incorrect" | "correct" | "misplaced";
-
-interface CheckedGuess {
-  letter: string;
-  status: Status;
-}
+import GuessResults from "../GuessResults";
 
 export type Guess = string;
 
@@ -21,10 +14,17 @@ console.info({ answer });
 function Game() {
   const [guessList, setGuessList] = React.useState<Guess[]>([]);
 
+  function handleTextInput(textInput: string): void {
+    const newGuess = textInput.toUpperCase();
+    const newGuessList: Guess[] = [...guessList, newGuess];
+
+    setGuessList(newGuessList);
+  }
+
   return (
     <>
-      <GuessMap guessList={guessList} />
-      <GuessInput guessList={guessList} setGuessList={setGuessList} />
+      <GuessResults guessList={guessList} answer={answer} />
+      <GuessInput handleTextInput={handleTextInput} />
     </>
   );
 }

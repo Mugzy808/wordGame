@@ -3,14 +3,7 @@
  * solving algorithm!
  */
 
-import { type Guess } from "./components/Game";
-
-interface CheckGuessProps {
-  guess: Guess;
-  answer: string;
-}
-
-export function checkGuess({ guess, answer }: CheckGuessProps) {
+export function checkGuess(guess: string, answer: string) {
   // This constant is a placeholder that indicates we've successfully
   // dealt with this character (it's correct, or misplaced).
   const SOLVED_CHAR = "✓";
@@ -45,7 +38,7 @@ export function checkGuess({ guess, answer }: CheckGuessProps) {
 
     let status = "incorrect";
     const misplacedIndex = answerChars.findIndex(
-      (char) => char === guessChars[i]
+      (char: any) => char === guessChars[i]
     );
     if (misplacedIndex >= 0) {
       status = "misplaced";
